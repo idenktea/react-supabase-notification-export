@@ -1,0 +1,10 @@
+flowchart TD
+    A[Admin Dashboard Page] --> B[User clicks Export Triggers Button]
+    B --> C[Browser sends GET request to /functions/v1/export-notifications]
+    C --> D[Supabase Edge Function exportNotifications executes]
+    D --> E[Initialize Supabase client]
+    E --> F[Query trigger-config table]
+    F --> G[Generate Excel workbook with SheetJS]
+    G --> H[Set Content Type and Content Disposition headers]
+    H --> I[Return generated xlsx file as response]
+    I --> J[Browser prompts user to download notification_triggers.xlsx]
